@@ -1,0 +1,242 @@
+[
+  {
+    "title": "01 Register customer",
+    "method": "POST",
+    "path": "/api/register",
+    "status": 201,
+    "data": {
+      "name": "Postman Customer",
+      "email": "{{customerEmail}}",
+      "password": "{{customerPassword}}",
+      "role": "customer"
+    },
+    "token": null
+  },
+  {
+    "title": "02 Invalid email",
+    "method": "POST",
+    "path": "/api/register",
+    "status": 400,
+    "data": {
+      "name": "Postman Customer",
+      "email": "bad-email",
+      "password": "{{customerPassword}}",
+      "role": "customer"
+    },
+    "token": null
+  },
+  {
+    "title": "03 Duplicate email",
+    "method": "POST",
+    "path": "/api/register",
+    "status": 409,
+    "data": {
+      "name": "Postman Customer",
+      "email": "{{customerEmail}}",
+      "password": "{{customerPassword}}",
+      "role": "customer"
+    },
+    "token": null
+  },
+  {
+    "title": "04 Attempt admin registration",
+    "method": "POST",
+    "path": "/api/register",
+    "status": 403,
+    "data": {
+      "name": "Postman Customer",
+      "email": "escalation@example.com",
+      "password": "{{customerPassword}}",
+      "role": "admin"
+    },
+    "token": null
+  },
+  {
+    "title": "05 Customer login",
+    "method": "POST",
+    "path": "/api/login",
+    "status": 200,
+    "data": {
+      "email": "{{customerEmail}}",
+      "password": "{{customerPassword}}"
+    },
+    "token": null
+  },
+  {
+    "title": "06 Wrong password",
+    "method": "POST",
+    "path": "/api/login",
+    "status": 401,
+    "data": {
+      "email": "{{customerEmail}}",
+      "password": "wrong-password"
+    },
+    "token": null
+  },
+  {
+    "title": "07 Public products",
+    "method": "GET",
+    "path": "/api/products",
+    "status": 200,
+    "data": null,
+    "token": null
+  },
+  {
+    "title": "08 Profile without token",
+    "method": "GET",
+    "path": "/api/profile",
+    "status": 401,
+    "data": null,
+    "token": null
+  },
+  {
+    "title": "09 Customer profile",
+    "method": "GET",
+    "path": "/api/profile",
+    "status": 200,
+    "data": null,
+    "token": "{{customerToken}}"
+  },
+  {
+    "title": "10 Customer cannot create product",
+    "method": "POST",
+    "path": "/api/products",
+    "status": 403,
+    "data": {
+      "name": "Postman Keyboard",
+      "category": "Test",
+      "price": 12000,
+      "description": "Created by API test"
+    },
+    "token": "{{customerToken}}"
+  },
+  {
+    "title": "11 Invalid JWT",
+    "method": "GET",
+    "path": "/api/profile",
+    "status": 401,
+    "data": null,
+    "token": "invalid.jwt.token"
+  },
+  {
+    "title": "12 Admin login",
+    "method": "POST",
+    "path": "/api/login",
+    "status": 200,
+    "data": {
+      "email": "{{adminEmail}}",
+      "password": "{{adminPassword}}"
+    },
+    "token": null
+  },
+  {
+    "title": "13 Admin profile",
+    "method": "GET",
+    "path": "/api/profile",
+    "status": 200,
+    "data": null,
+    "token": "{{adminToken}}"
+  },
+  {
+    "title": "14 Admin create product",
+    "method": "POST",
+    "path": "/api/products",
+    "status": 201,
+    "data": {
+      "name": "Postman Keyboard",
+      "category": "Test",
+      "price": 12000,
+      "description": "Created by API test"
+    },
+    "token": "{{adminToken}}"
+  },
+  {
+    "title": "15 Read created product",
+    "method": "GET",
+    "path": "/api/products/{{productId}}",
+    "status": 200,
+    "data": null,
+    "token": null
+  },
+  {
+    "title": "16 Customer cannot update",
+    "method": "PUT",
+    "path": "/api/products/{{productId}}",
+    "status": 403,
+    "data": {
+      "name": "Postman Keyboard",
+      "category": "Test",
+      "price": 12000,
+      "description": "Created by API test"
+    },
+    "token": "{{customerToken}}"
+  },
+  {
+    "title": "17 Admin update product",
+    "method": "PUT",
+    "path": "/api/products/{{productId}}",
+    "status": 200,
+    "data": {
+      "name": "Postman Keyboard",
+      "category": "Test",
+      "price": 13500,
+      "description": "Created by API test"
+    },
+    "token": "{{adminToken}}"
+  },
+  {
+    "title": "18 Invalid product price",
+    "method": "POST",
+    "path": "/api/products",
+    "status": 422,
+    "data": {
+      "name": "Postman Keyboard",
+      "category": "Test",
+      "price": -1,
+      "description": "Created by API test"
+    },
+    "token": "{{adminToken}}"
+  },
+  {
+    "title": "19 Invalid product ID",
+    "method": "GET",
+    "path": "/api/products/not-a-uuid",
+    "status": 400,
+    "data": null,
+    "token": null
+  },
+  {
+    "title": "20 Customer cannot delete",
+    "method": "DELETE",
+    "path": "/api/products/{{productId}}",
+    "status": 403,
+    "data": null,
+    "token": "{{customerToken}}"
+  },
+  {
+    "title": "21 Admin delete product",
+    "method": "DELETE",
+    "path": "/api/products/{{productId}}",
+    "status": 200,
+    "data": null,
+    "token": "{{adminToken}}"
+  },
+  {
+    "title": "22 Deleted product not found",
+    "method": "GET",
+    "path": "/api/products/{{productId}}",
+    "status": 404,
+    "data": null,
+    "token": null
+  },
+  {
+    "title": "23 Missing register fields",
+    "method": "POST",
+    "path": "/api/register",
+    "status": 400,
+    "data": {
+      "email": "missing@example.com"
+    },
+    "token": null
+  }
+]

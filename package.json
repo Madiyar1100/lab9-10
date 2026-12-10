@@ -1,0 +1,7 @@
+{
+  "name": "lab9-10-techstore", "version": "1.0.0", "private": true,
+  "description": "Authentication and authorization lab",
+  "scripts": {"start":"node server.js", "dev":"node --watch server.js", "test":"node scripts/test-api.js"},
+  "engines": {"node": ">=20"},
+  "dependencies": {"bcryptjs":"3.0.2"}
+}
